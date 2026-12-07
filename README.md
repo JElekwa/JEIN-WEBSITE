@@ -198,6 +198,6 @@ On Windows:
 
 - **Photos:** only Joshua's own photos are to be used, each approved before it goes up. None have been supplied yet.
 - **Articles from the J.E.I.N. hub** (jeinelekwa.base44.app): the hub only shows its content after running JavaScript, so it couldn't be read. Paste the articles in, or work on this from Desktop with a browser connected.
-- **Project details** for Hallyu Radiance, Farafeet, Last Mile Wholesale, e-commerce projects, website development and the home lab: overview, role, tools, verified results and links.
+- **Project details** for Hallyu Radiance, VarraFit (formerly listed as Farafeet), Last Mile Wholesale, e-commerce projects, website development and the home lab: overview, role, tools, verified results and links.
 - **Analytics:** none installed yet. The form already sends anonymous step events to `window.dataLayer`.
 - **Privacy notice:** the text is a draft; review it before launch.

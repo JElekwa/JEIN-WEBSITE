@@ -107,7 +107,7 @@
   function pageFor(hash){
     if (!hash || hash === 'home' || hash === 'main') return 'home';
     if (hash.startsWith('p-'))                                    // project detail (handled by the case-study view)
-      return (typeof PROJECTS !== 'undefined' && PROJECTS.some(p => p.slug === hash.slice(2))) ? null : 'notfound';
+      return (typeof PROJECTS !== 'undefined' && projectBySlug(hash.slice(2))) ? null : 'notfound';
     if (hash.startsWith('a-'))                                    // article page (same detail view)
       return (typeof ARTICLES !== 'undefined' && ARTICLES.some(a => a.slug === hash.slice(2))) ? null : 'notfound';
     if (hash.startsWith('ep-'))                                   // O2O episode page (same detail view)

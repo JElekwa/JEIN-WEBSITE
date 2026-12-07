@@ -60,17 +60,26 @@ const PROJECTS = [
    planned:['Market research and positioning','Brand and partner development','Commercial operations','Business process design','Digital channel strategy','Performance tracking and decision-making'],
    caution:'Brand partnerships, sales, distribution agreements and growth outcomes are listed only once confirmed.',
    cover:{bg:'#D5A0A4',fg:'#171717'}},
-  {slug:'farafeet', name:'Farafeet', category:'it', status:'concept', statusNote:'concept or prototype · to confirm',
-   tags:['Product Concept','Business Systems','Prototyping'],
-   summary:'Farafeet explores a spatial visualization concept for retail, furniture, and home-decor sales professionals. The concept aims to help salespeople communicate how products might fit within customers’ homes or commercial environments.',
+  {slug:'varrafit', name:'VarraFit', category:'it', status:'concept', statusNote:'business plan and pilot roadmap · to confirm',
+   tags:['Spatial Intelligence','Computer Vision','Ecommerce Technology'],
+   summary:'VarraFit turns spaces and products into searchable, measurable commerce data, so buyers know what fits and sellers list faster.',
+   overview:['VarraFit is a spatial-intelligence platform concept for physical commerce, built around four questions: Will it fit? Will it look right? Is there a better alternative? How can it sell faster?',
+     'It answers them with three layers: space intelligence (rooms, dimensions, layouts), product intelligence (dimensions, style, materials, condition) and matching intelligence (product-to-space fit scores and recommendations).'],
+   problem:'Consumers buy furniture, lighting and decor from photos and dimensions that do not show how an item will work in a real space. Retailers maintain catalogs without knowing how products relate to customer rooms, and resale sellers struggle to turn unique, poorly documented items into searchable listings.',
+   approach:'Four modules introduced in sequence as demand is proven: Space Intelligence, Product Intelligence, Spatial Matching and Commerce Intelligence. The roadmap runs from a 1.0 Discovery beta to a 3.0 Commerce Intelligence release, each gated by a success criterion.',
    planned:['User research','Problem definition','Requirements gathering','Workflow mapping','Prototype development','Testing and validation'],
-   caution:'Farafeet is a concept. Features described here are planned or assumed unless they are marked as built. It is not a finished commercial product.',
+   caution:'VarraFit is a concept with a business plan and launch roadmap. Its app and merchant screens are concept designs with sample data, and AI-estimated dimensions are always labelled as estimates. It is not a finished commercial product.',
+   image:{src: window.JEIN_IMG.varrafit, alt:'VarraFit Business Plan: dark blueprint-style page headed “The intelligence behind what fits.” beside the VarraFit logo on an office wall'},
+   links:[{label:'VarraFit Business Plan', href:'https://claude.ai/artifact/6VCqCFajJ8ULL12oE3sqDA'}],
    cover:{bg:'#D77A50',fg:'#171717'}},
   {slug:'last-mile-wholesale', name:'Last Mile Wholesale', category:'ecommerce', status:'concept', statusNote:'concept or development · to confirm',
    tags:['B2B Commerce','Group Buying','Business Model Experimentation'],
    summary:'Last Mile Wholesale explores a group-buying and wholesale coordination model designed to help buyers or sellers coordinate demand around larger minimum order quantities.',
    planned:['Business model development','Buyer and supplier workflows','Demand coordination','Market validation','Operational feasibility'],
+   overview:'Working name in the investor brief: LastMYLE, “Buy together. Save together.” It pools a neighbourhood’s monthly orders for diapers, wipes, hygiene and cleaning staples into one wholesale purchase; as more neighbours join, the price drops, and orders are collected from a trusted Mom-Ambassador’s porch nearby instead of paying courier fees.',
+   approach:'The brief and the concept evaluation set out a planned 13-week pilot that ends in a go/no-go decision against published targets.',
    caution:'Research and concept work are shown separately from any pilot or commercial activity, which will be listed only once confirmed.',
+   image:{src: window.JEIN_IMG.lastmyle, alt:'LastMYLE investor brief: the LastMYLE logo above the headline “Wholesale prices for every family, picked up from a neighbour’s porch.”'},
    cover:{bg:'#683A73',fg:'#F8F5EF'}},
   {slug:'inventory-automation', name:'Inventory and workflow automation', category:'business', sub:'Business Systems and Process Improvement',
    status:'completed', template:'automation', tech:['Excel','VBA'],
@@ -276,7 +285,7 @@ FEED.unshift(...ARTICLES.map(a => ({ type:'Article', title:a.title, href:'#a-' +
    logo: a supplied logo file as a data: URI or 'assets/…'; until then the tile shows initials in the site's style. */
 const ORGS = [
   { name:'Hallyu Radiance', rel:'Venture', href:'#p-hallyu-radiance', logo:'' },
-  { name:'Farafeet', rel:'Venture · concept', href:'#p-farafeet', logo:'' },
+  { name:'VarraFit', rel:'Venture · concept', href:'#p-varrafit', logo:'' },
   { name:'Last Mile Wholesale', rel:'Venture', href:'#p-last-mile-wholesale', logo:'' },
   { name:'Next Health Global', rel:'Venture', href:'#p-next-health-global', logo:'' },
   { name:'The Hint Group', rel:'Partnership', href:'#p-the-hint-group', logo:'' },
@@ -309,7 +318,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const tagList = (items, label) => (items && items.length) ? `<ul class="tech-tags" aria-label="${label}">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
 const techTags = p => tagList(p.tags, 'Focus areas') + tagList(p.tech, 'Technologies and skills');
 const statusChip = p => `<span class="status" data-s="${p.status}">${STATUS_LABEL[p.status]}</span>${p.statusNote ? ` <span class="tbc">${esc(p.statusNote)}</span>` : ''}`;
-const projectBySlug = slug => PROJECTS.find(p => p.slug === slug);
+const SLUG_ALIASES = { farafeet:'varrafit' };   // renamed projects: old addresses keep working
+const projectBySlug = slug => PROJECTS.find(p => p.slug === (SLUG_ALIASES[slug] || slug));
 const todo = (text, label) => `<div class="todo"><span class="mono">${label || 'To confirm'}</span><span>${text}</span></div>`;
 const paras = v => (Array.isArray(v) ? v : [v]).map(x => `<p>${esc(x)}</p>`).join('');
 const isPending = (p, k) => (p.pending || []).includes(k);

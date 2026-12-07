@@ -6,6 +6,16 @@
   "outputDirectory": "site",
   "redirects": [
     {
+      "source": "/projects/farafeet",
+      "destination": "/projects/varrafit/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/farafeet/",
+      "destination": "/projects/varrafit/",
+      "permanent": true
+    },
+    {
       "source": "/:page(about|projects|o2o-playbook|community|whats-new|contact|privacy|awards|search)",
       "destination": "/:page/",
       "permanent": true
